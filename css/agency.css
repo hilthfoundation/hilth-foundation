@@ -173,9 +173,9 @@ body.agency-home #hero.agency-hero {
   isolation: isolate;
   position: relative;
   overflow: hidden;
-  min-height: min(820px,92svh);
+  min-height: min(760px, calc(100svh - 86px));
   max-height: none;
-  padding: 158px 0 100px;
+  padding: 96px 0 92px;
   background: #5143de;
 }
 .agency-hero-photo { position: absolute; inset: 0 0 0 36%; width: 64%; height: 100%; object-fit: cover; object-position: 50% 35%; z-index: -2; }
@@ -204,7 +204,7 @@ body.agency-home .agency-hero :is(.hero-marker, .agency-hero-copy > p) { margin-
 .agency-about-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 68px; align-items: center; }
 body.agency-site .agency-about-copy h2 { font: 700 clamp(39px,4.3vw,60px)/1.04 var(--font-heading); letter-spacing: -.02em; margin: 18px 0 28px; }
 body.agency-site .agency-about-copy h2 em { color: #5143de; font-style: normal; }
-.agency-about-copy p { max-width: 50ch; font-size: 15px; margin-bottom: 20px; }
+.agency-about-copy p { max-width: 50ch; font-size: 15px; margin: 0 auto 20px; }
 .agency-about-photo { margin: 0; }
 .agency-about-frame {
   --frame-offset: clamp(14px, 2vw, 22px);
@@ -352,8 +352,8 @@ body.agency-site .campaign-hero {
   isolation: isolate;
   overflow: hidden;
   background: var(--primary);
-  min-height: 660px;
-  padding: 172px 0 114px;
+  min-height: 580px;
+  padding: 96px 0 104px;
   display: flex;
   align-items: center;
   color: #fff;
@@ -362,9 +362,9 @@ body.agency-site .campaign-hero {
 .campaign-hero-wash { position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg,rgba(33,28,57,.89),rgba(81,67,222,.82) 57%,rgba(33,28,57,.68)); }
 .campaign-hero::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 58px; background: var(--bg-white); clip-path: polygon(0 0,76% 82%,100% 20%,100% 100%,0 100%); }
 .campaign-hero-layout { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: clamp(44px,7vw,100px); align-items: center; }
-.campaign-hero-heading .agency-label { color: #fff; max-width: 36ch; margin-bottom: 30px; padding-left: 16px; border-left: 3px solid var(--accent-teal); }
+.campaign-hero-heading .agency-label { color: #fff; max-width: 36ch; margin: 0 auto 30px; }
 body.agency-site .campaign-hero h1 { color: #fff; font: 700 clamp(72px,7.6vw,112px)/.94 var(--font-heading); letter-spacing: -.02em; margin: 0; }
-.campaign-hero h1 mark { display: inline-block; color: var(--text-dark); background: var(--accent-teal); padding: 0 .07em .07em; margin: .05em 0 0 -.07em; }
+.campaign-hero h1 mark { display: inline-block; color: var(--text-dark); background: var(--accent-teal); padding: 0 .07em .07em; margin: .05em 0 0; }
 .campaign-hero-description > p { color: #fff; font: 400 19px/1.65 var(--font-body); max-width: 39ch; margin: 0 auto 28px; }
 .campaign-hero-description .agency-link { color: #fff; font-size: 13px; }
 .campaign-hero--team .campaign-hero-photo { object-position: center 20%; }
@@ -388,7 +388,7 @@ body.agency-site .section-padding, body.agency-site .foundation-section { paddin
 body.agency-site .team-grid,
 body.agency-site .mosaic-grid {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   grid-auto-rows: 1fr;
   align-items: stretch;
   gap: 36px 24px;
@@ -427,8 +427,8 @@ body.agency-site .mosaic-grid .team-img img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain !important;
-  object-position: center;
+  object-fit: cover !important;
+  object-position: center 22%;
   filter: grayscale(1);
   -webkit-mask-image: none !important;
   mask-image: none !important;
@@ -443,12 +443,12 @@ body.agency-site .foundation-gallery { gap: 24px; }
 body.agency-site .foundation-gallery figure { background: transparent; box-shadow: none; border-radius: 0; }
 body.agency-site .foundation-gallery img { border-radius: 0; }
 body.agency-site .foundation-gallery figcaption { background: transparent; padding: 12px 0; text-align: center; font-size: 12px; }
-body.agency-site .foundation-tabs { justify-content: flex-start; gap: 8px; flex-wrap: wrap; }
+body.agency-site .foundation-tabs { justify-content: center; gap: 8px; flex-wrap: wrap; }
 body.agency-site .foundation-tab { border-radius: 2px; background: transparent; color: var(--text-dark); border: 1px solid var(--border-color); font-size: 12px; padding: 12px 18px; }
 body.agency-site .foundation-tab.is-selected { color: #fff; background: var(--primary); border-color: var(--primary); }
 body.agency-site .foundation-tabs[hidden], body.page-events .footer-newsletter { display: none; }
-body.agency-site .foundation-empty-state { background: var(--bg-light); border: 1px solid var(--border-color); border-radius: 0; box-shadow: none; }
-body.agency-site .foundation-page-cta { background: var(--accent-teal); border-radius: 0; border-top: 0; padding: clamp(24px, 4vw, 36px) clamp(20px, 4vw, 36px); color: var(--text-dark); box-shadow: none; }
+body.agency-site .foundation-empty-state { max-width: 760px; margin-inline: auto; background: var(--bg-light); border: 1px solid var(--border-color); border-radius: 0; box-shadow: none; }
+body.agency-site .foundation-page-cta { max-width: 760px; background: var(--accent-teal); border-radius: 0; border-top: 0; padding: clamp(24px, 4vw, 36px) clamp(20px, 4vw, 36px); color: var(--text-dark); box-shadow: none; }
 body.agency-site .foundation-page-cta h3 { font: 700 36px/1.1 var(--font-heading); color: var(--text-dark); }
 body.agency-site .foundation-page-cta p { color: var(--text-dark); }
 body.agency-site .foundation-record-card { border-radius: 4px; box-shadow: none; }
@@ -458,6 +458,8 @@ body.agency-site .foundation-record-actions { justify-content: center; }
 /* Programme detail sections (HSIP, 90 Days, Mentorship, Insights). */
 body.agency-site .program-section-modern { padding: 72px 0; background: var(--bg-white); }
 body.agency-site .program-section-modern:nth-child(even) { background: var(--bg-light); }
+body.agency-site .program-section-modern .section-title { font: 700 clamp(39px, 5vw, 48px)/1.08 var(--font-heading) !important; }
+body.agency-site .modern-module-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
 body.agency-site .tilted-visual,
 body.agency-site .layout-visual:hover img,
 body.agency-site .program-section-modern:nth-of-type(even) .tilted-visual {
@@ -490,17 +492,30 @@ body.agency-site .mentorship-access-card { background: var(--accent-teal); box-s
 body.agency-site .detail-body .mentorship-access-card { padding: 28px; margin: 0 auto; width: 100%; max-width: 600px; }
 body.agency-site .mentorship-access-card h3 { margin: 0 0 14px; text-align: center; color: var(--text-dark); }
 body.agency-site .mentorship-access-card .programme-interest-note { color: var(--text-dark); margin: 0 auto 20px; }
-body.agency-site #toggleFormBtn { white-space: normal; line-height: 1.3; min-width: 0; max-width: 100%; padding: 14px 20px; }
+body.agency-site #toggleFormBtn { display: inline-flex; justify-content: center; align-items: center; margin: 0 auto; cursor: pointer; white-space: normal; line-height: 1.3; min-width: 0; max-width: 100%; padding: 14px 22px; }
+body.agency-site .mentorship-submit { width: 100%; justify-content: space-between; margin-top: 8px; cursor: pointer; }
 body.agency-site .detail-body .mentorship-form-container { text-align: left; }
 body.agency-site .detail-body .mentorship-form-container.active { max-height: none; overflow: visible; }
 body.agency-site .detail-body .mentorship-form-wrapper { padding: 24px; background: var(--bg-white); border-radius: 2px; }
 body.agency-site .mentorship-form-wrapper h4 { margin: 0 0 18px; color: var(--primary); font-size: 18px; text-align: center; }
 body.agency-site .mentorship-access-card form p { text-align: left; margin-inline: 0; }
 body.agency-site #mentorshipForm .form-group { margin-bottom: 18px; }
+body.agency-site #mentorshipForm .form-group > label { margin: 0 0 8px; color: var(--text-dark); font-size: 14px; font-weight: 700; }
 body.agency-site #mentorshipForm .form-grid { gap: 0 18px; }
 body.agency-site .form-group input,
 body.agency-site .form-group select,
 body.agency-site .form-group textarea { border-radius: 2px; box-shadow: none; }
+body.agency-site #mentorshipForm .form-group :is(input, select, textarea) {
+  min-height: 50px;
+  padding: 13px 14px;
+  border: 1px solid #9e98b0;
+  border-radius: 2px;
+  background: var(--bg-white);
+  color: var(--text-dark);
+  font: 500 15px/1.5 var(--font-body);
+  box-shadow: none;
+}
+body.agency-site #mentorshipForm .form-group :is(input, select, textarea):focus { border-color: var(--primary); box-shadow: none; }
 body.agency-site .mentorship-access-card .checkbox-group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 body.agency-site .mentorship-access-card .checkbox-label {
   display: flex;
@@ -548,21 +563,23 @@ body.agency-site #donationModal .payment-notice { padding: 56px 24px 28px; }
 body.agency-site .payment-notice .modal-header { margin-bottom: 20px; }
 .payment-notice .donation-email { margin: 18px 0 0; font-size: 13px; }
 .payment-notice .donation-email a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
-.payment-page { padding: 170px 0 90px; min-height: 65svh; }
+.payment-page { padding: 88px 0 90px; min-height: 65svh; }
 body.agency-site .payment-page h1 { font: 700 clamp(52px,7vw,88px)/1 var(--font-heading); margin: 18px 0 24px; }
-.payment-page p { max-width: 65ch; margin-bottom: 28px; }
+.payment-page p { max-width: 65ch; margin: 0 auto 28px; }
 
 /* Privacy page. */
-body.agency-site .privacy-hero { background: var(--primary); padding: 150px 0 62px; }
+body.agency-site .privacy-hero { background: var(--primary); padding: 72px 0 56px; }
 body.agency-site .privacy-hero::before { display: none; }
 body.agency-site .privacy-hero-content { text-align: center; }
+body.agency-site .privacy-hero .agency-label { color: #fff; margin-bottom: 14px; }
 body.agency-site .privacy-hero h1 { color: #fff; font: 700 clamp(42px,6.5vw,84px)/1 var(--font-heading); text-transform: none; }
 body.agency-site .privacy-hero p, body.agency-site .privacy-updated { color: #efecff; }
 body.agency-site .privacy-wrapper { max-width: 850px; margin-inline: auto; }
-body.agency-site .privacy-section { background: transparent; border: 0; border-top: 1px solid var(--border-color); border-radius: 0; box-shadow: none; }
+body.agency-site .privacy-section { background: transparent; border: 0; border-top: 1px solid var(--border-color); border-radius: 0; box-shadow: none; text-align: left; }
 body.agency-site .privacy-section h2 { font: 700 32px/1.1 var(--font-heading); }
 body.agency-site .privacy-section h3 { line-height: 1.3; }
-body.agency-site .privacy-section ul { text-align: left; max-width: 62ch; margin-inline: auto; }
+body.agency-site .privacy-section ul { text-align: left; max-width: 65ch; margin-inline: 0; }
+body.agency-site .privacy-section :is(h2, h3, p, ul) { text-align: left; margin-inline: 0; max-width: 65ch; }
 body.agency-site .privacy-contact-card { background: var(--primary); border-radius: 4px; color: #fff; }
 body.agency-site .privacy-contact-card :is(h2, p, strong, a) { color: #fff; }
 body.agency-site .privacy-contact-card :focus-visible { outline-color: #fff; }
@@ -587,7 +604,7 @@ body.agency-site .directory-copy h3 { font: 700 36px/1.05 var(--font-heading); m
 .directory-copy dt { text-transform: uppercase; font-size: 12px; letter-spacing: .08em; color: var(--text-muted); margin-bottom: 6px; }
 .directory-copy dd { margin: 0; font-weight: 600; }
 
-.detail-intro { padding: 148px 0 54px; border-bottom: 1px solid var(--border-color); background: var(--bg-light); }
+.detail-intro { padding: 64px 0 54px; border-bottom: 1px solid var(--border-color); background: var(--bg-light); }
 .detail-back { display: inline-flex; align-items: center; gap: 12px; color: var(--primary); font-size: 12px; margin-bottom: 32px; min-height: 36px; }
 .detail-back .agency-arrow { width: 18px; height: 18px; transform: rotate(180deg); }
 .detail-intro .agency-label { color: var(--primary); margin-bottom: 18px; }
@@ -616,11 +633,17 @@ body.agency-site .detail-status { color: var(--primary); font-size: 13px; font-w
 .detail-safeguarding .agency-label { color: var(--primary); margin-bottom: 14px; }
 .detail-safeguarding p:last-child { font-size: 13px; margin-bottom: 0; }
 body.agency-site :is(.detail-intro, .detail-action, .inquiry-intro, .privacy-hero) :is(h1, h2, p, .privacy-updated),
-body.agency-site :is(.detail-reading, .detail-columns, .layout-text, .privacy-content-section) p {
+body.agency-site :is(.detail-columns, .layout-text) p {
   margin-inline: auto;
   text-align: center;
 }
 body.agency-site :is(.detail-intro, .detail-action, .detail-reading, .privacy-content-section) p { max-width: 62ch; }
+body.agency-site .detail-reading { text-align: left; }
+body.agency-site .detail-reading :is(h2, h3, p, .detail-status) { text-align: left; margin-inline: 0; }
+body.agency-site .detail-reading .life-areas { text-align: left; }
+body.agency-site .detail-reading .detail-safeguarding :is(.agency-label, h2, p) { text-align: left; margin-inline: 0; }
+body.agency-site .detail-reading .mentorship-access-card { text-align: center; }
+body.agency-site .detail-reading .mentorship-access-card :is(h3, .programme-interest-note) { text-align: center; margin-inline: auto; }
 
 /* About page sections. */
 .about-belief { background: var(--bg-light); }
@@ -636,7 +659,7 @@ body.agency-site .belief-close { text-align: center; font: italic 18px/1.7 Georg
 body.agency-site .reach-note { font-size: 12px; color: var(--text-muted); margin-top: 24px; }
 
 /* Shop page. */
-.shop-hero { padding: 138px 0 48px; background: var(--primary); }
+.shop-hero { padding: 64px 0 52px; background: var(--primary); }
 .shop-hero-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
 .shop-hero-copy { color: white; }
 body.agency-site .shop-hero h1 { color: white; font: 700 clamp(76px,8vw,116px)/1.08 var(--font-heading); letter-spacing: -.025em; margin: 18px 0 28px; }
@@ -650,23 +673,27 @@ body.agency-site .shop-hero-copy > .agency-label { color: white; }
 .shop-payment-note .container { display: flex; gap: 32px; align-items: center; }
 .shop-status { display: inline-block; font: 700 12px/1.4 var(--font-body); text-transform: uppercase; letter-spacing: .07em; }
 .shop-payment-note .shop-status { flex: 0 0 auto; }
-.shop-payment-note p { margin: 0; font-size: 14px; max-width: 86ch; }
+.shop-payment-note p { margin: 0; font-size: 14px; max-width: 86ch; text-align: left; }
 .shop-collection { padding: 72px 0; }
-.shop-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 420px)); justify-content: center; gap: 28px; }
 .shop-card { display: flex; flex-direction: column; min-width: 0; border-bottom: 1px solid var(--border-color); }
 .shop-card-copy { display: flex; flex: 1; flex-direction: column; align-items: center; padding: 24px 0; }
 body.agency-site .shop-card h3 { font: 700 34px/1.05 var(--font-heading); margin: 12px 0 18px; }
 .shop-card p { font-size: 14px; margin: 0 0 18px; }
 .shop-card .shop-product-note { font-size: 12px; color: var(--text-muted); }
-.shop-card .agency-link { margin-top: auto; align-self: flex-start; font-size: 13px; }
+.shop-card .agency-link { margin-top: auto; align-self: center; font-size: 13px; }
 .shop-help { text-align: center; }
 .shop-help p { margin-inline: auto; }
-.shop-order-form { width: min(100%, 680px); margin: 32px auto; text-align: left; }
+.shop-order-form { width: min(100%, 680px); margin: 32px auto; padding: clamp(22px, 3.5vw, 44px); background: var(--bg-white); border: 1px solid var(--border-color); border-radius: 2px; text-align: left; }
+body.agency-site .shop-order-form .inquiry-required-note { color: var(--text-body); font-size: 13px; margin: 0 0 22px; text-align: left; }
 .shop-order-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.shop-order-fields label { display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600; }
-body.agency-site .shop-order-label span { color: var(--text-muted); font-size: 12px; font-weight: 500; }
+.shop-order-fields label { display: flex; flex-direction: column; gap: 8px; color: var(--text-dark); font-size: 14px; font-weight: 700; }
+body.agency-site .shop-order-label { display: inline; }
+body.agency-site .shop-order-label span { color: var(--text-body); font-size: 12px; font-weight: 500; }
+body.agency-site .shop-order-label span[aria-hidden="true"] { color: var(--text-dark); font-size: 14px; font-weight: 700; }
 .shop-order-wide { grid-column: 1 / -1; }
-.shop-order-fields :is(input,select,textarea) { width: 100%; min-height: 48px; padding: 12px; background: white; color: var(--text-dark); border: 1px solid var(--border-color); border-radius: 2px; font: 400 16px/1.4 var(--font-body); }
+.shop-order-fields :is(input,select,textarea) { width: 100%; min-height: 50px; padding: 13px 14px; background: var(--bg-white); color: var(--text-dark); border: 1px solid #9e98b0; border-radius: 2px; font: 500 15px/1.5 var(--font-body); }
+.shop-order-fields :is(input,select,textarea):focus { border-color: var(--primary); }
 .shop-order-actions { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; margin: 24px 0 18px; }
 .shop-order-actions svg { width: 20px; height: 20px; }
 .shop-order-disclosure, .shop-order-status { text-align: center; font-size: 14px !important; line-height: 1.6; color: var(--text-body); }
@@ -685,7 +712,7 @@ body.agency-site .shop-order-label span { color: var(--text-muted); font-size: 1
 
 /* School visit, partnership, volunteer and programme enquiries. */
 body.page-inquiry .inquiry-intro {
-  padding: clamp(102px, 11vw, 160px) 0 clamp(54px, 6vw, 90px);
+  padding: clamp(56px, 6vw, 88px) 0 clamp(48px, 5vw, 76px);
   background: #5143de;
   color: #fff;
 }
@@ -771,7 +798,7 @@ body.page-events #event-calendar .section-header { margin-bottom: 28px; padding-
 body.page-events #event-calendar .foundation-tabs { margin-bottom: 24px; }
 body.page-events #event-calendar .foundation-page-cta { margin-top: 40px; }
 
-.photo-intro { padding: clamp(116px, 11vw, 156px) 0 clamp(36px, 5vw, 72px); background: var(--bg-light); }
+.photo-intro { padding: clamp(56px, 6vw, 80px) 0 clamp(36px, 5vw, 68px); background: var(--bg-light); }
 .photo-intro-layout, .outreach-feature-layout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -798,7 +825,7 @@ body.agency-site .outreach-date { color: var(--text-muted); font-size: 14px; }
 .outreach-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 20px; }
 
 .event-newsletter {
-  max-width: 700px;
+  max-width: 760px;
   margin: 20px auto 0;
   padding: clamp(22px, 4vw, 42px);
   background: var(--accent-teal-light);
@@ -828,30 +855,24 @@ body.agency-site .event-newsletter .newsletter-btn:hover { background: var(--pri
   body.agency-site .agency-people-layout { grid-template-columns: 1fr 1fr; gap: 56px; }
   body.agency-site .agency-people-copy h2 { font-size: clamp(43px,4vw,58px); line-height: 1.02; }
   body.agency-site .modern-split-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 56px; align-items: center; }
+  body.agency-site .modern-split-layout .layout-text { padding: 0; }
   body.agency-site .modern-split-layout .layout-visual img { aspect-ratio: 4/3; height: auto; width: 100%; object-fit: cover; object-position: center 35%; }
   body.agency-site .modern-split-layout .layout-text .about-text { font-size: 19px; line-height: 1.6; max-width: 40ch; }
 }
 
 @media (min-width: 901px) and (max-height: 700px) {
-  body.agency-home #hero.agency-hero { min-height: 100svh; padding: 120px 0 38px; }
+  body.agency-home #hero.agency-hero { min-height: calc(100svh - 86px); padding: 64px 0 38px; }
   body.agency-home .agency-hero h1 { font-size: clamp(64px,6vw,84px); margin-bottom: 20px; }
   .agency-hero-copy .agency-label { margin-bottom: 14px; }
   .agency-hero-copy > p { font-size: 15px; margin-bottom: 18px; }
 }
 
-@media (min-width: 1121px) {
-  body.agency-site .mosaic-grid .team-card { grid-column: span 2; }
-  body.agency-site .mosaic-grid .team-card:nth-child(5) { grid-column: 2 / span 2; }
-  body.agency-site .mosaic-grid .team-card:nth-child(6) { grid-column: 4 / span 2; }
-  body.agency-site .mosaic-grid .team-card:nth-child(7) { grid-column: 6 / span 2; }
-  /* Centre a shorter second row of one or two cards. */
-  body.agency-site .mosaic-grid .team-card:nth-child(5):last-child { grid-column: 4 / span 2; }
-  body.agency-site .mosaic-grid .team-card:nth-child(5):nth-last-child(2) { grid-column: 3 / span 2; }
-  body.agency-site .mosaic-grid .team-card:nth-child(6):last-child { grid-column: 5 / span 2; }
-}
-
-@media (min-width: 901px) and (max-width: 1120px) {
-  body.agency-site .team-grid.mosaic-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (min-width: 901px) {
+  body.agency-site .team-grid.mosaic-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-width: 1020px;
+    margin-inline: auto;
+  }
   body.agency-site .mosaic-grid .team-card:nth-child(n) { grid-column: span 2; }
   body.agency-site .mosaic-grid .team-card:nth-child(3n+1):last-child { grid-column: 3 / span 2; }
   body.agency-site .mosaic-grid .team-card:nth-child(3n+1):nth-last-child(2) { grid-column: 2 / span 2; }
@@ -869,6 +890,10 @@ body.agency-site .event-newsletter .newsletter-btn:hover { background: var(--pri
   .agency-people-layout { gap: 40px; }
   body.agency-site .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   body.agency-site .footer-brand { grid-column: 1/-1; }
+}
+
+@media (min-width: 601px) and (max-width: 1020px) {
+  body.agency-site .modern-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
 }
 
 @media (max-width: 900px) {
@@ -960,7 +985,7 @@ body.agency-site .event-newsletter .newsletter-btn:hover { background: var(--pri
   }
   body.agency-site .nav-donate-btn:hover { background: #20e3b0 !important; transform: none !important; box-shadow: none !important; }
 
-  body.agency-home #hero.agency-hero { min-height: 740px; padding: 148px 0 70px; }
+  body.agency-home #hero.agency-hero { min-height: 640px; padding: 84px 0 68px; }
   body.agency-home main > :is(#about, #programs, #impact, #team, #get-involved) { padding-block: 72px; }
   .agency-proof .container { gap: 22px; flex-wrap: wrap; }
   .agency-proof .agency-label { width: 100%; max-width: none; }
@@ -974,7 +999,7 @@ body.agency-site .event-newsletter .newsletter-btn:hover { background: var(--pri
   .agency-involved-options { grid-template-columns: repeat(2,1fr); gap: 32px; }
   body.agency-site .footer-newsletter { gap: 22px; }
 
-  body.agency-site .campaign-hero { min-height: 580px; padding: 138px 0 90px; }
+  body.agency-site .campaign-hero { min-height: 520px; padding: 80px 0 84px; }
   .campaign-hero-layout { gap: 44px; grid-template-columns: 1.1fr 1fr; }
   body.agency-site .campaign-hero h1 { font-size: 76px; }
   body.agency-site .campaign-hero--team h1 { font-size: clamp(38px,5vw,80px); }
@@ -994,7 +1019,6 @@ body.agency-site .event-newsletter .newsletter-btn:hover { background: var(--pri
 
   .shop-hero-layout { gap: 32px; }
   body.agency-site .shop-hero h1 { font-size: 72px; }
-  .shop-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 
   body.page-inquiry .inquiry-layout { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   body.page-inquiry .inquiry-sidebar > p { max-width: 65ch; }
@@ -1204,7 +1228,7 @@ body.agency-site .event-newsletter .newsletter-btn:hover { background: var(--pri
   .campaign-hero--team .campaign-hero-photo { object-position: 54% 20%; }
   .campaign-hero-wash { background: linear-gradient(180deg,rgba(33,28,57,.12) 0,rgba(33,28,57,.2) 138px,var(--primary) 328px); }
   .campaign-hero-layout { grid-template-columns: 1fr; gap: 26px; }
-  .campaign-hero-heading .agency-label { border-left: 0; padding-left: 0; margin-inline: auto; font-size: 12px; margin-bottom: 20px; }
+  .campaign-hero-heading .agency-label { font-size: 12px; margin-bottom: 20px; }
   body.agency-site .campaign-hero h1 { font-size: clamp(62px,17vw,82px); line-height: .95; }
   body.agency-site .campaign-hero--programs h1 { font-size: clamp(42px, 12vw, 58px); }
   body.agency-site .campaign-hero--team h1 { font-size: clamp(36px, 11.2vw, 58px); line-height: .98; }
@@ -1225,7 +1249,7 @@ body.agency-site .event-newsletter .newsletter-btn:hover { background: var(--pri
   .directory-copy > p { max-width: 34ch; }
   .directory-copy dl { grid-template-columns: 1fr; justify-items: center; gap: 12px; text-align: center; }
   .directory-copy dt { font-size: 12px; }
-  .detail-intro { padding: 106px 0 36px; }
+  .detail-intro { padding: 40px 0 36px; }
   body.agency-site .detail-intro h1 { max-width: 18ch; font-size: clamp(42px, 12vw, 58px); line-height: 1.03; letter-spacing: -.035em; text-wrap: balance; }
   .detail-intro > .container > p { font-size: 15px; }
   .detail-back { margin-bottom: 20px; }
@@ -1256,36 +1280,59 @@ body.agency-site .event-newsletter .newsletter-btn:hover { background: var(--pri
   body.agency-site .modern-module-grid { grid-template-columns: 1fr; gap: 0; margin-top: 0; }
   body.agency-site .modern-module-card h3 { font-size: 24px; }
   body.agency-site main :is(.belief-path, .modern-module-card) p { text-align: center !important; margin-inline: auto !important; max-width: 32ch; }
-  body.agency-site main h3 + p:not(form p):not(.agency-program-row p):not(.mentorship-access-card p) { text-align: center !important; margin-inline: auto !important; max-width: 34ch; }
+  body.agency-site main h3 + p:not(form p):not(.agency-program-row p):not(.mentorship-access-card p):not(.privacy-section p):not(.detail-reading p) { text-align: center !important; margin-inline: auto !important; max-width: 34ch; }
+  body.agency-site main .privacy-section,
+  body.agency-site main .detail-reading { text-align: left !important; }
+  body.agency-site main :is(.privacy-section, .detail-reading) :is(h2, h3, p, ul, .detail-status) {
+    text-align: left !important;
+    margin-inline: 0 !important;
+  }
+  body.agency-site main .detail-reading { margin-inline: auto !important; }
+  body.agency-site main .detail-reading > .agency-link { margin-inline: 0; }
+  body.agency-site main .detail-reading .mentorship-access-card { text-align: center !important; }
+  body.agency-site main .detail-reading .mentorship-access-card :is(h3, .programme-interest-note) {
+    text-align: center !important;
+    margin-inline: auto !important;
+  }
+  body.agency-site main .detail-reading .mentorship-access-card #mentorshipForm h4 {
+    text-align: center !important;
+    margin-inline: auto !important;
+  }
+  body.agency-site main .detail-reading .mentorship-access-card #mentorshipForm p {
+    text-align: left !important;
+    margin-inline: 0 !important;
+  }
 
   body.agency-site .detail-body .mentorship-access-card { padding: 18px; }
   body.agency-site .detail-body .mentorship-form-wrapper { padding: 18px; }
   body.agency-site .mentorship-access-card .checkbox-group { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  body.agency-site main .mentorship-submit { width: 100%; justify-content: space-between; }
 
-  body.agency-site .privacy-hero { padding: 112px 0 44px; }
+  body.agency-site .privacy-hero { padding: 48px 0 40px; }
   body.agency-site .privacy-hero h1 { font-size: clamp(42px, 12vw, 58px); }
   body.agency-site .privacy-section { padding: 24px 0; }
   body.agency-site .privacy-contact-card { padding: 28px 18px; }
   body.agency-site .privacy-contact-card .contact-details { padding: 16px 14px; }
 
-  .shop-hero { padding: 100px 0 32px; }
+  .shop-hero { padding: 40px 0 32px; }
   .shop-hero-layout { grid-template-columns: 1fr; text-align: center; gap: 28px; }
   body.agency-site .shop-hero h1 { font-size: clamp(48px,16vw,88px); }
   .shop-hero-copy p { margin-inline: auto; font-size: 15px; }
   .shop-hero-image { max-width: 420px; width: 100%; margin-inline: auto; }
   .shop-payment-note .container { display: block; text-align: center; }
-  .shop-payment-note p { margin-top: 12px; }
+  .shop-payment-note p { margin-top: 12px; text-align: center; }
   .shop-collection { padding: 44px 0; }
   .shop-grid { grid-template-columns: 1fr; gap: 36px; }
   .shop-card-copy { text-align: center; }
   .shop-card .agency-link { align-self: center; }
+  .shop-order-form { padding: 24px 18px; }
   .shop-order-fields, .shop-order-steps { grid-template-columns: 1fr; }
   .shop-order-fields label { text-align: left; }
   .shop-order-wide { grid-column: auto; }
   .shop-order-actions { flex-direction: column; }
-  .payment-page { padding: 120px 0 60px; text-align: center; }
+  .payment-page { padding: 56px 0 60px; text-align: center; }
 
-  body.page-inquiry .inquiry-intro { padding: 118px 0 48px; }
+  body.page-inquiry .inquiry-intro { padding: 48px 0 44px; }
   body.page-inquiry .inquiry-intro h1 { font-size: clamp(42px, 12vw, 58px); }
   body.page-inquiry .inquiry-intro p { font-size: 16px; }
   body.page-inquiry .inquiry-section { padding: 36px 0 60px; }
@@ -1298,7 +1345,7 @@ body.agency-site .event-newsletter .newsletter-btn:hover { background: var(--pri
   body.page-events #event-calendar .foundation-tabs { margin-bottom: 20px; }
   body.page-events #event-calendar .foundation-page-cta { margin-top: 32px; }
 
-  .photo-intro { padding-top: 88px; }
+  .photo-intro { padding: 36px 0 40px; }
   .photo-intro-layout, .outreach-feature-layout { grid-template-columns: minmax(0, 1fr); }
   .photo-intro-image { grid-row: 1; aspect-ratio: 16 / 10; }
   .outreach-feature-photo { grid-row: 2; }

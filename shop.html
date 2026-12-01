@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/images/favicon.jpeg" type="image/jpeg">
   <meta name="theme-color" content="#5143DE">
   <link rel="stylesheet" href="css/styles.css?v=3.2">
-  <link rel="stylesheet" href="css/agency.css?v=65">
+  <link rel="stylesheet" href="css/agency.css?v=66">
   <script defer src="https://unpkg.com/lucide@0.562.0/dist/umd/lucide.min.js" integrity="sha384-FmRlymRnpgjuKyAnwH4DftRjl+RqHOlfcw9k4xcpPyovclg/2RZRrvw7qe1koVCP" crossorigin="anonymous"></script>
   <script src="js/main.js?content=29" defer></script>
 <meta name="description" content="Explore Hilth Foundation T-shirts, the 90 Days of Transformation notebook and upcoming tags. Send an order enquiry to Hilth via WhatsApp or email. Online payments coming soon.">
@@ -60,12 +60,13 @@
           <input type="hidden" name="form-name" value="hilth-shop-enquiry">
           <input type="hidden" name="channel" value="whatsapp">
           <p hidden><label>Leave this field empty: <input name="bot-field"></label></p>
+          <p class="inquiry-required-note">Fields marked * are required.</p>
           <div class="shop-order-fields">
-            <label>Your name<input name="customer" autocomplete="name" maxlength="100" required></label>
-            <label>Product<select name="product" required><option value="">Choose a product</option></select></label>
-            <label>Quantity<input name="quantity" type="number" min="1" max="100" value="1" required></label>
-            <label>Preferred size / option<input name="size" placeholder="For example: M or a colour" maxlength="40"></label>
-            <label class="shop-order-wide">Delivery town / country<input name="location" autocomplete="address-level2" maxlength="120" required></label>
+            <label><span class="shop-order-label">Your name <span aria-hidden="true">*</span></span><input name="customer" autocomplete="name" maxlength="100" required></label>
+            <label><span class="shop-order-label">Product <span aria-hidden="true">*</span></span><select name="product" required><option value="">Choose a product</option></select></label>
+            <label><span class="shop-order-label">Quantity <span aria-hidden="true">*</span></span><input name="quantity" type="number" min="1" max="100" value="1" required></label>
+            <label><span class="shop-order-label">Preferred size / option <span>(optional)</span></span><input name="size" placeholder="For example: M or a colour" maxlength="40"></label>
+            <label class="shop-order-wide"><span class="shop-order-label">Delivery town / country <span aria-hidden="true">*</span></span><input name="location" autocomplete="address-level2" maxlength="120" required></label>
             <label class="shop-order-wide"><span class="shop-order-label">Anything else? <span>(optional)</span></span><textarea name="notes" rows="3" maxlength="500" placeholder="Colour preference, collection or delivery questions"></textarea></label>
           </div>
           <p class="shop-order-disclosure" id="shop-order-disclosure">Either button sends your enquiry to Hilth through Netlify. You can then open a WhatsApp or email draft and press Send to follow up. An order is confirmed only after our team replies. Do not send card details.</p>
