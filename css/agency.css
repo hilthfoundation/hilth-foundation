@@ -77,7 +77,7 @@ body.agency-site p { line-height: 1.65; }
 body.agency-site a, body.agency-site button { -webkit-tap-highlight-color: transparent; }
 body.agency-site input, body.agency-site textarea, body.agency-site select { font-family: var(--font-body); }
 body.agency-site :focus-visible { outline: 3px solid #5143de; outline-offset: 5px; }
-body.agency-site :is(.agency-hero, .agency-program-feature, .campaign-hero, .footer) :focus-visible { outline-color: #fff; }
+body.agency-site :is(.agency-hero, .agency-program-feature, .campaign-hero, .team-hero, .footer) :focus-visible { outline-color: #fff; }
 body.agency-site .agency-involved :focus-visible { outline-color: var(--text-dark); }
 body.agency-site .skip-to-content { position: fixed; top: -100px; left: 20px; transform: none; border-radius: 2px; background: var(--primary); color: #fff; z-index: 3000; }
 body.agency-site .skip-to-content:focus { top: 12px; }
@@ -311,40 +311,42 @@ body.agency-site .agency-involved-option p { color: var(--text-dark); font-size:
 body.agency-site .agency-involved-more-links .agency-link { min-height: 38px; font-size: 13px; }
 
 /* Shared footer. */
-body.agency-site .footer { background: var(--primary); color: #fff; padding: 0 0 24px; border: 0; }
+body.agency-site .footer { background: var(--primary-dark); color: #fff; padding: 0 0 20px; border: 0; }
 body.agency-site .footer::before, body.agency-site .footer::after { display: none; }
-body.agency-site .footer-newsletter { display: grid; grid-template-columns: 1fr; justify-items: center; gap: 20px; padding: 60px 0 48px; border-bottom: 1px solid rgba(255,255,255,.3); max-width: none; text-align: center; }
-body.agency-site .footer-newsletter .agency-label { color: #fff; margin-bottom: 14px; }
-body.agency-site .footer-newsletter h2 { color: #fff; font: 700 clamp(48px,5.5vw,80px)/.95 var(--font-heading); margin: 0; letter-spacing: -.02em; }
-body.agency-site .footer-newsletter h2 span { display: block; }
-body.agency-site .footer-art { display: block; width: 104px; height: 65px; margin: 16px auto 0; }
-body.agency-site .newsletter-text { color: #fff !important; font-size: 13px !important; max-width: 38ch; margin: 0 auto 22px; text-align: center; }
-body.agency-site .newsletter-form { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0; max-width: none; margin: 0; background: transparent; }
-body.agency-site .newsletter-input { flex: 1; min-width: 0; background: transparent; border: 1px solid rgba(255,255,255,.65); border-right: 0; border-radius: 0; color: #fff; min-height: 54px; padding: 15px; font: 400 14px var(--font-body); box-shadow: none; text-align: left; }
+body.agency-site .footer-newsletter-band { background: var(--primary); border-bottom: 1px solid rgba(255, 255, 255, .16); }
+body.agency-site .footer-newsletter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; gap: 20px clamp(24px, 4vw, 56px); padding: 28px 0; max-width: none; text-align: left; }
+body.agency-site .footer-newsletter .agency-label { color: var(--accent-teal-light); margin-bottom: 6px; }
+body.agency-site .footer-newsletter h2 { color: #fff; font: 700 clamp(26px, 2.8vw, 36px)/1.08 var(--font-heading); margin: 0; letter-spacing: -.02em; }
+body.agency-site .newsletter-text { color: #efecff !important; font-size: 13px !important; line-height: 1.5; max-width: 48ch; margin: 6px 0 0; text-align: left; }
+body.agency-site .footer-newsletter-action { width: 100%; }
+body.agency-site .newsletter-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0; width: 100%; max-width: none; margin: 0; background: transparent; }
+body.agency-site .newsletter-input { width: 100%; min-width: 0; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .45); border-right: 0; border-radius: 2px 0 0 2px; color: #fff; min-height: 46px; padding: 10px 14px; font: 400 14px var(--font-body); box-shadow: none; text-align: left; }
+body.agency-site .newsletter-input:focus { background: rgba(255, 255, 255, .16); border-color: #fff; }
 body.agency-site .newsletter-input::placeholder { color: #efecff; }
-body.agency-site .newsletter-btn { width: auto; min-width: 116px; min-height: 54px; padding: 14px 18px; display: inline-flex; gap: 12px; align-items: center; justify-content: center; border: 0; border-radius: 0; background: var(--accent-teal); color: var(--text-dark); font: 700 13px var(--font-body); margin-top: 0; }
-body.agency-site .newsletter-btn svg { width: 20px; height: 20px; }
+body.agency-site .newsletter-btn { width: auto; min-width: 124px; min-height: 46px; padding: 10px 18px; display: inline-flex; gap: 10px; align-items: center; justify-content: center; border: 0; border-radius: 0 2px 2px 0; background: var(--accent-teal); color: var(--text-dark); font: 700 13px var(--font-body); margin-top: 0; white-space: nowrap; }
+body.agency-site .newsletter-btn svg { width: 18px; height: 18px; }
 body.agency-site .newsletter-btn:hover { background: #20e3b0; transform: none; }
-body.agency-site .footer-grid { display: grid; grid-template-columns: 1.3fr .7fr 1fr; gap: 80px; padding: 44px 0; margin: 0; text-align: left; }
-body.agency-site .footer .logo-text { color: #fff !important; font: 750 24px/1 var(--font-heading); }
-body.agency-site .footer .logo { flex-direction: row; flex: none; margin: 0; height: 48px; min-height: 48px; justify-content: flex-start; }
-body.agency-site .footer .logo-img { width: 48px; height: 48px; }
+body.agency-site .footer-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.05fr) minmax(0, .9fr); gap: clamp(24px, 4vw, 56px); padding: 32px 0 28px; margin: 0; text-align: left; align-items: start; }
+body.agency-site .footer .logo { flex-direction: row; flex: none; margin: 0; height: 36px; min-height: 36px; justify-content: flex-start; gap: 10px; }
+body.agency-site .footer .logo-img { width: 36px; height: 36px; border-radius: 2px; }
+body.agency-site .footer .logo-text { color: #fff !important; font: 750 19px/1 var(--font-heading); letter-spacing: -.02em; }
 body.agency-site .footer-brand { text-align: left; align-items: flex-start; }
-body.agency-site .footer-tagline { color: #fff !important; font: 600 12px/1.5 var(--font-body); margin: 20px 0 0; }
-body.agency-site .footer-description { margin: 20px 0; max-width: 38ch; color: #efecff !important; font-size: 13px !important; line-height: 1.7; text-align: left; }
-body.agency-site .footer .footer-heading { color: #fff; font: 600 12px/1.3 var(--font-body); letter-spacing: .12em; text-transform: uppercase; margin: 0 0 20px; }
+body.agency-site .footer-tagline { color: var(--accent-teal-light) !important; font: 700 12px/1.4 var(--font-body); margin: 12px 0 0; }
+body.agency-site .footer-description { margin: 8px 0 16px; max-width: 38ch; color: #efecff !important; font-size: 13px !important; line-height: 1.55; text-align: left; }
+body.agency-site .footer .footer-heading { color: var(--accent-teal-light); font: 700 12px/1.3 var(--font-body); letter-spacing: .12em; text-transform: uppercase; margin: 0 0 12px; }
 body.agency-site .footer-links, body.agency-site .footer-contact { text-align: left; }
-body.agency-site .footer-list { align-items: flex-start; color: #fff; font-size: 14px; }
-body.agency-site .footer-list a { color: #fff; font-size: 14px; }
-body.agency-site .footer-list li { margin-bottom: 12px; gap: 10px; justify-content: flex-start; }
-body.agency-site .footer-list a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
-body.agency-site .footer-list svg { width: 16px; height: 16px; color: #fff; }
-body.agency-site .footer .social-links { justify-content: flex-start; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-body.agency-site .social-link { width: 36px; height: 40px; border: 0; border-radius: 0; background: none; color: #fff; }
-body.agency-site .social-link:hover { background: rgba(255,255,255,.12); color: #fff; transform: none; }
-body.agency-site .social-link svg { width: 20px; height: 20px; }
-body.agency-site .footer-bottom { display: flex; justify-content: space-between; gap: 20px; text-align: left; border-top: 1px solid rgba(255,255,255,.3); padding-top: 22px; }
+body.agency-site .footer-links .footer-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 20px; align-items: start; }
+body.agency-site .footer-links .footer-list li { margin: 0; justify-content: flex-start; }
+body.agency-site .footer-links .footer-list a { display: inline-flex; align-items: center; min-height: 32px; color: #efecff; font-size: 13.5px; font-weight: 500; }
+body.agency-site .footer-links .footer-list a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+body.agency-site .footer .social-links { display: flex; justify-content: flex-start; flex-wrap: wrap; gap: 6px; margin-top: 0; }
+body.agency-site .social-link { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgba(255, 255, 255, .24); border-radius: 2px; background: transparent; color: #fff; }
+body.agency-site .social-link:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .5); color: #fff; transform: none; }
+body.agency-site .social-link svg { width: 17px; height: 17px; }
+body.agency-site .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; text-align: left; border-top: 1px solid rgba(255, 255, 255, .18); padding-top: 16px; }
 body.agency-site .footer-bottom p, body.agency-site .footer-bottom a { font-size: 12px !important; color: #efecff; margin: 0; }
+body.agency-site .footer-bottom a { text-decoration: underline; text-underline-offset: 4px; }
+body.agency-site .footer-bottom a:hover { color: #fff; }
 
 /* Campaign hero (programmes and leadership). */
 body.agency-site .campaign-hero {
@@ -367,8 +369,84 @@ body.agency-site .campaign-hero h1 { color: #fff; font: 700 clamp(72px,7.6vw,112
 .campaign-hero h1 mark { display: inline-block; color: var(--text-dark); background: var(--accent-teal); padding: 0 .07em .07em; margin: .05em 0 0; }
 .campaign-hero-description > p { color: #fff; font: 400 19px/1.65 var(--font-body); max-width: 39ch; margin: 0 auto 28px; }
 .campaign-hero-description .agency-link { color: #fff; font-size: 13px; }
-.campaign-hero--team .campaign-hero-photo { object-position: center 20%; }
-body.agency-site .campaign-hero--team h1 { font-size: clamp(38px,5vw,80px); }
+
+/* Leadership editorial hero (split masthead + untinted overlapping group photo). */
+body.agency-site .team-hero {
+  position: relative;
+  isolation: isolate;
+  padding: 56px 0 12px;
+  color: #fff;
+}
+body.agency-site .team-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 180px 0;
+  background: var(--primary);
+  z-index: -1;
+}
+body.agency-site .team-hero-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .85fr);
+  align-items: end;
+  gap: clamp(28px, 5vw, 72px);
+  padding-bottom: 36px;
+  text-align: left;
+}
+body.agency-site .team-hero-title .agency-label {
+  color: #fff;
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 3px solid var(--accent-teal);
+}
+body.agency-site .team-hero h1 {
+  color: #fff;
+  font: 700 clamp(48px, 5.4vw, 80px)/.98 var(--font-heading);
+  letter-spacing: -.03em;
+  margin: 0;
+  text-align: left;
+}
+body.agency-site .team-hero h1 mark {
+  display: inline-block;
+  color: var(--text-dark);
+  background: var(--accent-teal);
+  padding: 0 .1em .06em;
+  margin-top: .04em;
+}
+body.agency-site .team-hero-copy {
+  text-align: left;
+  padding-bottom: 4px;
+}
+body.agency-site .team-hero-copy > p {
+  color: #efecff;
+  font: 400 17px/1.6 var(--font-body);
+  max-width: 38ch;
+  margin: 0 0 18px;
+}
+body.agency-site .team-hero-copy .agency-link {
+  color: #fff;
+  font-size: 13px;
+}
+body.agency-site .team-hero-media { margin: 0; }
+body.agency-site .team-hero-frame {
+  background: var(--bg-light);
+  border-bottom: 5px solid var(--accent-teal);
+  overflow: hidden;
+}
+body.agency-site .team-hero-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  max-height: 480px;
+  object-fit: cover;
+  object-position: center 12%;
+}
+body.agency-site .team-hero-media figcaption {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font: 500 13px/1.4 var(--font-body);
+  text-align: left;
+}
+body.page-team .team-intro-section { padding-top: 48px; }
 
 /* Shared page headings, team directory, galleries and listings. */
 body.agency-site .section-title, body.agency-site .gradient-title {
@@ -434,6 +512,7 @@ body.agency-site .mosaic-grid .team-img img {
   mask-image: none !important;
   transform: none !important;
 }
+body.agency-site .mosaic-grid .team-img img[src*="abigail-kuzue"] { object-position: center 80%; }
 body.agency-site .mosaic-grid .team-content { display: block; flex: 1; min-height: 0; padding: 18px 16px 20px; text-align: center; }
 body.agency-site .mosaic-grid .team-card h2 { color: var(--text-dark); font: 700 26px/1.16 var(--font-heading); text-align: center; margin: 0 0 8px; }
 body.agency-site .mosaic-grid .team-card .role { color: var(--primary); font: 700 14px/1.45 var(--font-body); letter-spacing: .015em; text-align: center; border: 0; padding: 0; margin: 0 0 9px; }
@@ -446,7 +525,7 @@ body.agency-site .foundation-gallery figcaption { background: transparent; paddi
 body.agency-site .foundation-tabs { justify-content: center; gap: 8px; flex-wrap: wrap; }
 body.agency-site .foundation-tab { border-radius: 2px; background: transparent; color: var(--text-dark); border: 1px solid var(--border-color); font-size: 12px; padding: 12px 18px; }
 body.agency-site .foundation-tab.is-selected { color: #fff; background: var(--primary); border-color: var(--primary); }
-body.agency-site .foundation-tabs[hidden], body.page-events .footer-newsletter { display: none; }
+body.agency-site .foundation-tabs[hidden], body.page-events .footer-newsletter-band, body.page-events .footer-newsletter { display: none; }
 body.agency-site .foundation-empty-state { max-width: 760px; margin-inline: auto; background: var(--bg-light); border: 1px solid var(--border-color); border-radius: 0; box-shadow: none; }
 body.agency-site .foundation-page-cta { max-width: 760px; background: var(--accent-teal); border-radius: 0; border-top: 0; padding: clamp(24px, 4vw, 36px) clamp(20px, 4vw, 36px); color: var(--text-dark); box-shadow: none; }
 body.agency-site .foundation-page-cta h3 { font: 700 36px/1.1 var(--font-heading); color: var(--text-dark); }
@@ -505,7 +584,7 @@ body.agency-site #mentorshipForm .form-grid { gap: 0 18px; }
 body.agency-site .form-group input,
 body.agency-site .form-group select,
 body.agency-site .form-group textarea { border-radius: 2px; box-shadow: none; }
-body.agency-site #mentorshipForm .form-group :is(input, select, textarea) {
+body.agency-site #mentorshipForm .form-group :is(input:not([type="checkbox"]), select, textarea) {
   min-height: 50px;
   padding: 13px 14px;
   border: 1px solid #9e98b0;
@@ -515,7 +594,7 @@ body.agency-site #mentorshipForm .form-group :is(input, select, textarea) {
   font: 500 15px/1.5 var(--font-body);
   box-shadow: none;
 }
-body.agency-site #mentorshipForm .form-group :is(input, select, textarea):focus { border-color: var(--primary); box-shadow: none; }
+body.agency-site #mentorshipForm .form-group :is(input:not([type="checkbox"]), select, textarea):focus { border-color: var(--primary); box-shadow: none; }
 body.agency-site .mentorship-access-card .checkbox-group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 body.agency-site .mentorship-access-card .checkbox-label {
   display: flex;
@@ -528,6 +607,7 @@ body.agency-site .mentorship-access-card .checkbox-label {
   min-height: 44px;
   align-items: center;
 }
+body.agency-site .mentorship-access-card .checkbox-label input[type="checkbox"] { width: 18px; height: 18px; min-height: 0; padding: 0; flex: 0 0 18px; accent-color: var(--primary); }
 body.agency-site .mentorship-access-card .checkbox-label span { margin-left: 0; line-height: 1.35; }
 body.agency-site .mentorship-access-card .form-error { margin: 8px 0 0; }
 body.agency-site .mentorship-access-card .form-error:empty { display: none; margin: 0; }
@@ -584,7 +664,7 @@ body.agency-site .privacy-contact-card { background: var(--primary); border-radi
 body.agency-site .privacy-contact-card :is(h2, p, strong, a) { color: #fff; }
 body.agency-site .privacy-contact-card :focus-visible { outline-color: #fff; }
 body.agency-site .privacy-contact-card .contact-details { border-radius: 2px; overflow-wrap: anywhere; }
-body.agency-site .privacy-contact-card .contact-details a { display: inline-flex; align-items: center; min-height: 36px; overflow-wrap: anywhere; }
+body.agency-site .privacy-contact-card .contact-details a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
 body.agency-site .privacy-contact-icon { width: 16px; height: 16px; margin-right: 8px; }
 body.agency-site .privacy-icon { display: none; }
 body.agency-site .section-header--compact { margin-bottom: 2rem; }
@@ -605,7 +685,7 @@ body.agency-site .directory-copy h3 { font: 700 36px/1.05 var(--font-heading); m
 .directory-copy dd { margin: 0; font-weight: 600; }
 
 .detail-intro { padding: 64px 0 54px; border-bottom: 1px solid var(--border-color); background: var(--bg-light); }
-.detail-back { display: inline-flex; align-items: center; gap: 12px; color: var(--primary); font-size: 12px; margin-bottom: 32px; min-height: 36px; }
+.detail-back { display: inline-flex; align-items: center; gap: 12px; color: var(--primary); font-size: 12px; margin-bottom: 32px; min-height: 44px; }
 .detail-back .agency-arrow { width: 18px; height: 18px; transform: rotate(180deg); }
 .detail-intro .agency-label { color: var(--primary); margin-bottom: 18px; }
 body.agency-site .detail-intro h1 { font: 700 clamp(52px,5.8vw,84px)/1.02 var(--font-heading); letter-spacing: -.02em; max-width: 20ch; margin: 0 auto 24px; }
@@ -833,9 +913,9 @@ body.agency-site .outreach-date { color: var(--text-muted); font-size: 14px; }
 .event-newsletter h3 { margin: 0 0 8px; font-size: clamp(27px, 3.6vw, 40px); line-height: 1.1; }
 .event-newsletter p { max-width: 42ch; margin: 0 auto 16px; }
 body.agency-site .event-newsletter .newsletter-form { margin: 0 auto; max-width: 480px; }
-body.agency-site .event-newsletter .newsletter-input { border: 1px solid var(--text-muted); background: var(--bg-white); color: var(--text-dark); }
+body.agency-site .event-newsletter .newsletter-input { border: 1px solid var(--text-muted); border-right: 0; border-radius: 2px 0 0 2px; background: var(--bg-white); color: var(--text-dark); }
 body.agency-site .event-newsletter .newsletter-input::placeholder { color: var(--text-muted); }
-body.agency-site .event-newsletter .newsletter-btn { background: var(--primary); color: var(--bg-white); }
+body.agency-site .event-newsletter .newsletter-btn { background: var(--primary); color: var(--bg-white); border-radius: 0 2px 2px 0; }
 body.agency-site .event-newsletter .newsletter-btn:hover { background: var(--primary-dark); }
 
 /* Responsive & interaction media queries. */
@@ -889,7 +969,7 @@ body.agency-site .event-newsletter .newsletter-btn:hover { background: var(--pri
   .agency-about-grid { gap: 44px; }
   .agency-people-layout { gap: 40px; }
   body.agency-site .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  body.agency-site .footer-brand { grid-column: 1/-1; }
+  body.agency-site .footer-brand { grid-column: 1 / -1; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, .16); }
 }
 
 @media (min-width: 601px) and (max-width: 1020px) {
@@ -904,7 +984,7 @@ body.agency-site .event-newsletter .newsletter-btn:hover { background: var(--pri
   body.agency-site .mobile-menu-btn { display: flex; z-index: 1002; }
   body.agency-site.nav-open .mobile-menu-btn { color: #fff; }
   body.agency-site.nav-open .mobile-menu-btn:focus-visible { outline-color: #fff; }
-  body.agency-site .btn-donate-header { min-height: 40px; padding: 10px 15px; font-size: 11px; gap: 8px; }
+  body.agency-site .btn-donate-header { min-height: 44px; padding: 10px 15px; font-size: 11px; gap: 8px; }
   body.agency-site .header .btn-donate-header .btn-text { display: inline; }
   body.agency-site .nav {
     display: none;
@@ -938,9 +1018,9 @@ body.agency-site .event-newsletter .newsletter-btn:hover { background: var(--pri
     min-height: 78px;
     border-bottom: 1px solid rgba(255,255,255,.24);
   }
-  body.agency-site .mobile-nav-arrow { display: inline; width: 18px; height: 18px; flex: 0 0 18px; color: #06d7a0; }
+  body.agency-site .mobile-nav-arrow { display: inline; width: 18px; height: 18px; flex: 0 0 18px; color: var(--accent-teal-light); }
   body.agency-site .nav .mobile-nav-logo { display: flex; gap: 10px; margin: 0; color: #fff; }
-  body.agency-site .nav .mobile-nav-logo .logo-img { width: 34px; height: 34px; }
+  body.agency-site .nav .mobile-nav-logo .logo-img { width: 34px; height: 34px; border: 1px solid rgba(255, 255, 255, .38); }
   body.agency-site #header .nav .mobile-nav-logo .logo-text { color: #fff !important; font-size: 17px; line-height: 1.05; }
   body.agency-site .nav-list { display: flex !important; width: 100% !important; flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important; gap: 0 !important; padding: 6px 0 0 !important; margin: 0 !important; text-align: left !important; }
   body.agency-site .nav-list li { opacity: 1 !important; animation: none !important; transform: none !important; }
@@ -997,13 +1077,18 @@ body.agency-site .event-newsletter .newsletter-btn:hover { background: var(--pri
   .agency-people-copy { width: min(100%, 560px); margin-inline: auto; }
   .agency-leaders { width: min(100%, 720px); margin-inline: auto; }
   .agency-involved-options { grid-template-columns: repeat(2,1fr); gap: 32px; }
-  body.agency-site .footer-newsletter { gap: 22px; }
+  body.agency-site .footer-newsletter { grid-template-columns: 1fr; gap: 16px; padding: 26px 0; }
+  body.agency-site .footer-newsletter-action { max-width: 480px; }
 
   body.agency-site .campaign-hero { min-height: 520px; padding: 80px 0 84px; }
   .campaign-hero-layout { gap: 44px; grid-template-columns: 1.1fr 1fr; }
   body.agency-site .campaign-hero h1 { font-size: 76px; }
-  body.agency-site .campaign-hero--team h1 { font-size: clamp(38px,5vw,80px); }
   .campaign-hero-description > p { font-size: 16px; }
+
+  body.agency-site .team-hero { padding: 44px 0 12px; }
+  body.agency-site .team-hero::before { inset: 0 0 130px 0; }
+  body.agency-site .team-hero-head { grid-template-columns: 1fr; gap: 20px; padding-bottom: 28px; }
+  body.agency-site .team-hero-frame img { aspect-ratio: 16 / 9; max-height: 400px; }
 
   .programme-directory { width: min(100%, 600px); margin-inline: auto; grid-template-columns: minmax(0, 1fr); gap: 0; }
   .directory-card { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 18px; padding: 28px 0; }
@@ -1122,7 +1207,7 @@ body.agency-site .event-newsletter .newsletter-btn:hover { background: var(--pri
   .agency-about-copy h2 { font-size: 43px; margin: 14px 0 22px; }
   body.agency-site .agency-about-copy p { font-size: 14px; line-height: 1.65; }
   .agency-about-photo img { aspect-ratio: 1.4; }
-  .agency-principles { gap: 12px; }
+  .agency-principles { gap: 12px; align-items: start; }
   body.agency-site .agency-principles strong { font-size: 13px; }
 
   .agency-program-feature > img { height: 230px; }
@@ -1183,32 +1268,32 @@ body.agency-site .event-newsletter .newsletter-btn:hover { background: var(--pri
   body.agency-site .agency-involved-more-links .agency-link { display: flex; width: 100%; justify-content: center; margin: 0; padding: 10px 8px; font-size: 14px; text-align: center; }
 
   /* Mobile footer. */
-  body.agency-site .footer { padding: 0 0 24px; }
-  body.agency-site .footer-newsletter { grid-template-columns: 1fr; justify-items: center; gap: 14px; padding: 34px 0 28px; text-align: center !important; }
+  body.agency-site .footer { padding: 0 0 20px; }
+  body.agency-site .footer-newsletter { grid-template-columns: 1fr; justify-items: center; gap: 14px; padding: 26px 0 22px; text-align: center !important; }
   body.agency-site .footer-newsletter > div { text-align: center !important; }
-  body.agency-site .footer-newsletter > div:last-child { max-width: 460px; }
-  body.agency-site .footer-newsletter .agency-label { margin-bottom: 10px; font-size: 12px; }
-  body.agency-site .footer-newsletter h2 { max-width: none; font-size: clamp(39px, 11vw, 48px); line-height: .98; margin-inline: auto; }
-  body.agency-site .footer-art { margin: 16px auto 0; }
-  body.agency-site .newsletter-text { max-width: 36ch; margin: 0 auto 14px; line-height: 1.55; font-size: 14px !important; }
+  body.agency-site .footer-newsletter-action { max-width: 440px; }
+  body.agency-site .footer-newsletter .agency-label { margin-bottom: 6px; font-size: 12px; }
+  body.agency-site .footer-newsletter h2 { max-width: none; font-size: clamp(28px, 8vw, 34px); line-height: 1.08; margin-inline: auto; }
+  body.agency-site .newsletter-text { max-width: 36ch; margin: 6px auto 0; line-height: 1.5; font-size: 13px !important; }
   body.agency-site .newsletter-form { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; margin-inline: auto; }
-  body.agency-site .newsletter-input { min-width: 0; width: 100%; min-height: 48px; padding-inline: 12px; }
-  body.agency-site .newsletter-btn { min-height: 48px; padding-inline: 14px; white-space: nowrap; }
-  body.agency-site .footer-grid { grid-template-columns: 1fr !important; justify-items: center; padding: 24px 0 18px; gap: 24px; }
+  body.agency-site .newsletter-input { min-width: 0; width: 100%; min-height: 46px; padding-inline: 12px; border-right: 1px solid rgba(255, 255, 255, .45); border-radius: 2px; }
+  body.agency-site .newsletter-btn { min-height: 46px; padding-inline: 14px; border-radius: 2px; white-space: nowrap; }
+  body.agency-site .event-newsletter .newsletter-input { border-right: 1px solid var(--text-muted); border-radius: 2px; }
+  body.agency-site .footer-grid { grid-template-columns: 1fr !important; justify-items: center; padding: 24px 0 18px; gap: 22px; }
   body.agency-site .footer-links,
   body.agency-site .footer-contact { width: 100%; grid-column: 1; text-align: center !important; }
-  body.agency-site .footer-brand { width: 100%; grid-column: 1; text-align: center !important; align-items: center; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.2); }
-  body.agency-site .footer .logo { align-self: center; justify-content: center; margin-inline: auto; height: auto; min-height: 38px; gap: 9px; }
-  body.agency-site .footer .logo-img { width: 38px; height: 38px; }
+  body.agency-site .footer-brand { width: 100%; grid-column: 1; text-align: center !important; align-items: center; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.16); }
+  body.agency-site .footer .logo { align-self: center; justify-content: center; margin-inline: auto; height: auto; min-height: 44px; gap: 9px; }
+  body.agency-site .footer .logo-img { width: 36px; height: 36px; }
   body.agency-site .footer .logo-text { display: flex; flex-direction: row; align-items: center; gap: 5px; width: auto; font-size: 18px; line-height: 1.1; white-space: nowrap; text-align: left; }
   body.agency-site .footer .logo-text span { display: inline !important; }
-  body.agency-site .footer-tagline { max-width: none; margin: 12px auto 4px; font-size: 14px !important; line-height: 1.35; letter-spacing: .01em; text-wrap: balance; }
-  body.agency-site .footer-description { max-width: 36ch; margin: 4px auto 12px !important; font-size: 14px !important; line-height: 1.5 !important; }
+  body.agency-site .footer-tagline { max-width: none; margin: 10px auto 4px; font-size: 13px !important; line-height: 1.35; letter-spacing: .01em; text-wrap: balance; }
+  body.agency-site .footer-description { max-width: 36ch; margin: 4px auto 12px !important; font-size: 13px !important; line-height: 1.5 !important; }
   body.agency-site .footer :is(.footer-description, .footer-tagline, .newsletter-text, .footer-heading) { text-align: center !important; }
   body.agency-site .social-links { display: flex; justify-content: center; margin-inline: auto; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
   body.agency-site .social-link { width: 44px; height: 44px; display: grid; place-items: center; }
-  body.agency-site .social-link svg { width: 20px; height: 20px; }
-  body.agency-site .footer-heading { margin: 0 0 14px; font-size: 13px; letter-spacing: .12em; }
+  body.agency-site .social-link svg { width: 19px; height: 19px; }
+  body.agency-site .footer-heading { margin: 0 0 12px; font-size: 12px; letter-spacing: .12em; }
   body.agency-site .footer-list { gap: 11px; }
   body.agency-site .footer-list li, body.agency-site .footer-list a { font-size: 14px; line-height: 1.45; }
   body.agency-site .footer-links .footer-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px 12px; width: min(100%,360px); margin: 0 auto; padding: 0; justify-items: center; }
@@ -1220,22 +1305,31 @@ body.agency-site .event-newsletter .newsletter-btn:hover { background: var(--pri
   body.agency-site .footer-contact .footer-list li > svg { width: 14px; height: 14px; flex: 0 0 14px; margin-top: 0; }
   body.agency-site .footer-contact .footer-list a[href^='mailto'] { overflow-wrap: anywhere; }
   body.agency-site .footer-bottom { display: grid; grid-template-columns: 1fr; justify-items: center; gap: 8px; padding-top: 16px; text-align: center !important; }
+  body.agency-site .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
 
   /* Campaign hero, team, directory, details, forms on mobile. */
   /* Like the home hero, offsets start at the hero's top edge, below #header-container. */
   body.agency-site .campaign-hero { display: block; min-height: 0; padding: 236px 0 70px; }
   .campaign-hero-photo { top: 0; height: 360px; object-position: center 28%; }
-  .campaign-hero--team .campaign-hero-photo { object-position: 54% 20%; }
   .campaign-hero-wash { background: linear-gradient(180deg,rgba(33,28,57,.12) 0,rgba(33,28,57,.2) 138px,var(--primary) 328px); }
   .campaign-hero-layout { grid-template-columns: 1fr; gap: 26px; }
   .campaign-hero-heading .agency-label { font-size: 12px; margin-bottom: 20px; }
   body.agency-site .campaign-hero h1 { font-size: clamp(62px,17vw,82px); line-height: .95; }
   body.agency-site .campaign-hero--programs h1 { font-size: clamp(42px, 12vw, 58px); }
-  body.agency-site .campaign-hero--team h1 { font-size: clamp(36px, 11.2vw, 58px); line-height: .98; }
-  body.agency-site .campaign-hero--team h1 mark { display: block; width: fit-content; max-width: 100%; box-sizing: border-box; margin: .08em auto 0; font-size: .92em; white-space: normal; }
   .campaign-hero-description > p { font-size: 14px; line-height: 1.65; max-width: 40ch; margin-bottom: 18px; }
   .campaign-hero-description .agency-link { font-size: 12px; }
   .campaign-hero::after { height: 30px; }
+
+  body.agency-site .team-hero { padding: 36px 0 8px; }
+  body.agency-site .team-hero::before { inset: 0 0 96px 0; }
+  body.agency-site .team-hero-head,
+  body.agency-site .team-hero-copy { text-align: center; }
+  body.agency-site .team-hero-title .agency-label { border-left: 0; padding-left: 0; margin-inline: auto; margin-bottom: 14px; }
+  body.agency-site .team-hero h1 { font-size: clamp(38px, 11vw, 54px); }
+  body.agency-site .team-hero-copy > p { font-size: 15px; margin-bottom: 16px; }
+  body.agency-site .team-hero-frame img { aspect-ratio: 3 / 2; max-height: none; object-position: center top; }
+  body.agency-site .team-hero-media figcaption { font-size: 12px; }
+  body.page-team .team-intro-section { padding-top: 32px; }
 
   body.agency-site .team-grid,
   body.agency-site .mosaic-grid { grid-template-columns: 1fr; gap: 24px; }
@@ -1419,16 +1513,18 @@ body.agency-site :is(.tilted-visual, .modern-module-card, .mosaic-grid .team-car
 /* Buttons in page content use sentence case; the compact header Support button stays uppercase. */
 body.agency-site main :is(.btn, #toggleFormBtn) { text-transform: none; letter-spacing: .02em; }
 
-/* Footer contact rows: the icon and text form one link with a 44px tap target. */
+/* Footer contact rows: the icon and text form one link with accessible tap targets. */
 body.agency-site .footer-contact .footer-list { gap: 0; }
-body.agency-site .footer-contact .footer-list li { min-height: 44px; margin-bottom: 0; align-items: center; }
-body.agency-site .footer-contact .footer-list a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
-body.agency-site .footer-contact .footer-list a:hover { text-decoration: none; }
+body.agency-site .footer-contact .footer-list li { min-height: 36px; margin-bottom: 0; align-items: center; color: #efecff; font-size: 13.5px; font-weight: 500; }
+body.agency-site .footer-contact .footer-list a { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; color: #efecff; font-size: 13.5px; font-weight: 500; }
+body.agency-site .footer-contact .footer-list a:hover { color: #fff; text-decoration: none; }
 body.agency-site .footer-contact .footer-list a:hover span { text-decoration: underline; text-underline-offset: 4px; }
-body.agency-site .footer-contact .footer-list a > svg { flex: 0 0 16px; }
+body.agency-site .footer-contact .footer-list svg { width: 15px; height: 15px; flex: 0 0 15px; color: var(--accent-teal); }
 @media (max-width: 600px) {
+  body.agency-site .footer-contact .footer-list li,
+  body.agency-site .footer-contact .footer-list a { min-height: 44px; }
   body.agency-site .footer-contact .footer-list a { gap: 7px; }
-  body.agency-site .footer-contact .footer-list a > svg { width: 14px; height: 14px; flex: 0 0 14px; }
+  body.agency-site .footer-contact .footer-list svg { width: 14px; height: 14px; flex: 0 0 14px; }
 }
 
 /* Mentorship form required and optional markers, matching the contact form. */

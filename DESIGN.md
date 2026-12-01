@@ -38,7 +38,7 @@ Do not add unverified quotes, statistics, events or launch claims. Retain propos
 
 The shared footer closes with a large newsletter invitation, then a three-column brand, navigation and contact directory. Mobile stacks the newsletter and brand above two compact link columns. Main color fields use the sampled logo purple and green; neutrals support readable text.
 
-Leadership and Programmes use a documentary photo field, purple wash, green headline marker and angular white lower edge. Work and Events use a neutral surface and an untinted photograph beside centered copy on desktop, with the photograph above the copy on phones.
+Programmes uses a documentary photo field, purple wash, green headline marker and angular white lower edge. Leadership uses a solid purple split masthead above an untinted framed documentary group photo overlapping the purple-to-white seam. Work and Events use a neutral surface and an untinted photograph beside centered copy on desktop, with the photograph above the copy on phones.
 
 The homepage links to a sourced visit story on Work. The story is visible independently of the outreach feed. Keep the date and any outcome tied to a primary source, and describe illustrative photographs as general outreach unless their connection to the visit is confirmed. Events places its newsletter signup beside the calendar.
 
